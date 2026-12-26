@@ -1,7 +1,6 @@
 # JavaScript dependencies are installed through Socket on the build workstation,
 # then copied as a production-only pnpm deployment. No installer runs here.
-ARG NODE_IMAGE
-FROM ${NODE_IMAGE}
+FROM node:24.24.0-bookworm-slim@sha256:1e2a191da7ef812346099744c3eabe9206ad21fdde53e9c2f5d2eaa76aeb60e0
 ENV NODE_ENV=production AMBERCHEST_CONFIG_DIR=/config AMBERCHEST_ARCHIVE_DIR=/archive AMBERCHEST_WEB_ROOT=/app/web AMBERCHEST_HOST=0.0.0.0 AMBERCHEST_PORT=8484 AMBERCHEST_PRIVATE_BACKUP=true
 WORKDIR /app
 COPY runtime/ ./

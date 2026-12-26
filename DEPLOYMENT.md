@@ -18,7 +18,7 @@ sfw pnpm audit --prod
 The lockfile includes Linux x64 native prebuilds. No dependency installer runs on the production server. Commit and push reviewed source before production deployment. Copy the generated build context to the Docker host and build using an explicitly pinned official Node image:
 
 ```sh
-docker build --network=none --build-arg NODE_IMAGE=node@sha256:REVIEWED_DIGEST \
+docker build --network=none --platform linux/amd64 \
   -t amberchest-private:REVIEWED_COMMIT /path/to/build-context
 ```
 
@@ -28,7 +28,9 @@ The image has no Chromium. EML/MBOX export remains available. UI PDF controls sh
 
 Keep a source checkout and app-local compose directory, plus a local configuration directory and a NAS-only archive directory. Never recursively chown an existing parent NAS archive. UID/GID 3000 owns only the newly created application directories. Do not expose the container port or mount any unrelated mail archive.
 
-`deploy/compose.yaml` takes these non-secret variables from an operator-owned deployment.env: AMBERCHEST_IMAGE, NODE_IMAGE, AMBERCHEST_DATA, AMBERCHEST_ARCHIVE_PATH, AMBERCHEST_SECRETS, AMBERCHEST_ORIGIN and AMBERCHEST_HOSTNAME. The mount guard additionally takes AMBERCHEST_MOUNT and AMBERCHEST_MOUNT_SOURCE. Never put passwords in that file or in git.
+The production Dockerfile and IMAP relay both pin Node 24.24.0 on Debian Bookworm slim. Keep those image digests together.
+
+`deploy/compose.yaml` takes these non-secret variables from an operator-owned deployment.env: AMBERCHEST_IMAGE, AMBERCHEST_DATA, AMBERCHEST_ARCHIVE_PATH, AMBERCHEST_SECRETS, AMBERCHEST_ORIGIN and AMBERCHEST_HOSTNAME. The mount guard additionally takes AMBERCHEST_MOUNT and AMBERCHEST_MOUNT_SOURCE. Never put passwords in that file or in git.
 
 Generate distinct strong master/UI passwords directly on the host, owner 3000 and mode 0600 inside a restricted secrets directory. Files are named master-password and ui-password. The user obtains the UI password directly and enters a dedicated Fastmail app password in the private interface. Agents do not need to retrieve either credential. Preserve the master password separately in the user's password manager or approved vault.
 

@@ -52,7 +52,7 @@ services:
       driver: json-file
       options: {max-size: 10m, max-file: '3'}
   imap-relay:
-    image: ${NODE_IMAGE:?Required pinned node image digest}
+    image: node:24.24.0-bookworm-slim@sha256:1e2a191da7ef812346099744c3eabe9206ad21fdde53e9c2f5d2eaa76aeb60e0
     container_name: amberchest-imap-relay
     user: '3000:3000'
     restart: on-failure:5
